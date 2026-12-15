@@ -27,6 +27,7 @@ A board scene is a `scene` item in a BoardSpec act. The board stores your source
 | `ctx.render()` | repaint now (drag callbacks) |
 | `ctx.say(text)` | the subtitle: the board writes it in its own handwriting (English Parallight - Whiteboard, Chinese Parallight - 行楷) in a band under the scene; `ctx.say("")` clears it. It is the script a voice-over will read later, so `await ctx.say(...)` (today it returns at once; with a voice it will wait for the line) |
 | `ctx.report(obj)` | send the learner's current state to the board (≤ 16 KB JSON); the board's agent can read it |
+| `ctx.answer(question, pick, { correct?, id? })` | the learner made a judgment or picked an option (a quiz inside the scene, a "does this fit?" card): in a live class it shows up in the teacher's learner monitor, per learner and summed per question. `question` is the question text, `pick` what they chose, `correct` true / false when there is a right answer. Call it once per decision, from the click handler |
 | `ctx.interactive()` | call before returning if the learner should keep operating the scene; the board then lets the pointer into it |
 
 `play` returning means the explanation is over; the lecture then writes the next step. Replay runs `play` again on a fresh scene, so build everything inside `play`.
